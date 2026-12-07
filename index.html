@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadeaux MaelVision</title>
+<meta name="description" content="Les cadeaux gratuits de la série Ton cerveau, testé : des tests qui piègent ton cerveau, à faire chez toi.">
+<meta property="og:title" content="Cadeaux MaelVision">
+<meta property="og:description" content="Tu as commenté sous la vidéo ? Tes cadeaux sont ici. Gratuit.">
+<meta property="og:image" content="hero.jpg">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion : la page « loot » d'une série vidéo, ton complice, jamais vendeur
+   IDEA l'écran d'inventaire d'un jeu voxel : chaque épisode débloque un objet à récupérer
+   PICTURE la mascotte voxel de Mael sur son vrai bureau, le PDF qui flotte à côté
+   COLOUR nuit #0b0e18 sur toute la page, blanc, rouge MLV #e12323 pour l'action, cartes #161b2b
+   TYPE Inter 900 pour les titres, Inter 500/600 pour le texte
+   LAYOUT laptop : titre et bouton à gauche, scène à droite qui déborde ; téléphone : titre, scène, bouton */
+:root{color-scheme:dark;--bg:#0b0e18;--ink:#f4f5f8;--mute:#a9b0c2;--card:#161b2b;--line:#252c42;--red:#e12323;--red2:#b81414}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;opacity:.28;z-index:0}
+main,header,footer{position:relative;z-index:1}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:5}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:18px;letter-spacing:-.01em}
+.brand img{width:36px;height:36px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--mute);font-weight:600;font-size:15px;padding:10px 12px;border-radius:10px}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--card)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:clamp(16px,3vw,40px);padding-block:clamp(24px,5vw,64px)}
+h1{font-weight:900;font-size:clamp(38px,5.4vw,64px);line-height:1.02;letter-spacing:-.03em;margin:0 0 18px;text-wrap:balance}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:34em;margin:0 0 28px}
+.lead b{color:var(--ink);font-weight:800}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 26px;border-radius:14px;background:var(--red);color:#fff;text-decoration:none;font-weight:800;font-size:17px;box-shadow:0 6px 0 var(--red2);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--red2)}
+.btn:active{transform:translateY(6px);box-shadow:0 0 0 var(--red2)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn svg{width:20px;height:20px;flex:none}
+.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.ghost:hover{box-shadow:inset 0 0 0 2px var(--mute);transform:none}
+.ghost:active{transform:none;box-shadow:inset 0 0 0 2px var(--mute)}
+.acts{display:flex;gap:14px;flex-wrap:wrap}
+.free{margin-top:16px;color:var(--mute);font-size:14px}
+.scene{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:7/5;background:#10141f}
+.scene img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:16px;top:16px;background:var(--red);color:#fff;font-weight:800;font-size:14px;padding:8px 12px;border-radius:10px;box-shadow:0 4px 0 var(--red2)}
+@media (prefers-reduced-motion:no-preference){.scene img{animation:float 6s ease-in-out infinite}}
+@keyframes float{50%{transform:scale(1.025) translateY(-4px)}}
+section{padding-block:clamp(36px,5vw,72px)}
+h2{font-weight:900;font-size:clamp(30px,3.4vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 28px;max-width:46em}
+.loot{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.item .cov{aspect-ratio:4/5;background:#0f1320;position:relative}
+.item .cov img{width:100%;height:100%;object-fit:cover}
+.item .body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ep{font-weight:800;font-size:14px;color:var(--red)}
+.item h3{margin:0;font-weight:900;font-size:22px;line-height:1.15;letter-spacing:-.01em}
+.item p{margin:0;color:var(--mute);font-size:15px}
+.item ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.item .btn{margin-top:auto;align-self:flex-start;min-height:48px;font-size:16px;padding:0 20px}
+.locked .cov{display:grid;place-items:center;background:repeating-linear-gradient(45deg,#121726 0 14px,#151a2a 14px 28px)}
+.locked .cov img{width:38%;height:auto;object-fit:contain;image-rendering:pixelated;opacity:.9}
+.locked h3{color:var(--mute)}
+.pill{display:inline-block;font-weight:800;font-size:14px;padding:6px 10px;border-radius:8px;background:#232a40;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.step .n{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:var(--red);color:#fff;font-weight:900;font-size:24px;box-shadow:0 5px 0 var(--red2);margin-bottom:16px}
+.step h3{margin:0 0 6px;font-weight:900;font-size:21px}
+.step p{margin:0;color:var(--mute)}
+.word{display:inline-block;background:#fff;color:var(--bg);font-weight:900;padding:1px 8px;border-radius:6px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.about .box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.about p{margin:0 0 12px;color:var(--mute)}
+.about p:last-child{margin:0}
+.socials{display:grid;gap:12px}
+.soc{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:0 20px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:800;font-size:17px}
+.soc span{color:var(--mute);font-weight:600;font-size:15px}
+.soc:hover,.soc:focus-visible{border-color:var(--red)}
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mute);font-size:14px}
+footer .bar{min-height:auto}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.scene{order:2}.hero .txt{order:1}.hero .acts{order:3}.steps{grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a{padding:10px 8px;font-size:14px}.btn{width:100%;justify-content:center}.item .btn{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="logo.png" alt="Logo MLV">MaelVision</a>
+    <nav aria-label="Menu">
+      <a href="#cadeaux">Cadeaux</a>
+      <a href="#comment">Comment ça marche</a>
+      <a href="#reseaux">Réseaux</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <div class="wrap hero">
+    <div class="txt">
+      <h1>Tu as commenté ?<br>Ton cadeau est là.</h1>
+      <p class="lead">Chaque épisode de <b>Ton cerveau, testé</b> débloque un cadeau gratuit : des tests à faire chez toi pour voir comment ton cerveau te piège, et des astuces IA pour t'en servir.</p>
+      <div class="acts">
+        <a class="btn" href="https://drive.google.com/file/d/1zay5KK2lxnl5W3l1Aq-GSmIIUzFg20Fv/view?usp=sharing" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+          Le dernier cadeau (PDF)
+        </a>
+        <a class="btn ghost" href="#cadeaux">Tous les cadeaux</a>
+      </div>
+      <p class="free">Gratuit, sans inscription. Tu télécharges, c'est tout.</p>
+    </div>
+    <div class="scene">
+      <img src="hero.jpg" alt="La mascotte voxel de Mael et son cerveau rouge, à côté du PDF 5 tests qui piègent ton cerveau" width="1400" height="1000">
+      <span class="tag">Épisode 01 débloqué</span>
+    </div>
+  </div>
+
+  <section id="cadeaux">
+    <div class="wrap">
+      <h2>Les cadeaux</h2>
+      <p class="sub">Le plus récent est toujours en premier. Un nouveau cadeau arrive avec chaque épisode.</p>
+      <div class="loot">
+        <article class="item">
+          <div class="cov"><img src="ep01.jpg" alt="Couverture du PDF 5 tests qui piègent ton cerveau" loading="lazy" width="540" height="675"></div>
+          <div class="body">
+            <span class="ep">Épisode 01 · mot-clé VACHE</span>
+            <h3>5 tests qui piègent ton cerveau</h3>
+            <p>PDF de 14 pages, à faire seul ou avec tes potes :</p>
+            <ul>
+              <li>dis la couleur, pas le mot</li>
+              <li>le panneau qu'on lit tous de travers</li>
+              <li>le stylo et la gomme, en ariary</li>
+              <li>la question piège sur l'arche</li>
+              <li>le cercle qui n'existe pas</li>
+              <li>bonus : le message pour que l'IA te piège</li>
+            </ul>
+            <a class="btn" href="https://drive.google.com/file/d/1zay5KK2lxnl5W3l1Aq-GSmIIUzFg20Fv/view?usp=sharing" target="_blank" rel="noopener">Télécharger le PDF</a>
+          </div>
+        </article>
+        <article class="item locked" aria-label="Épisode 02, bientôt">
+          <div class="cov"><img src="brain.png" alt="" width="160" height="160"></div>
+          <div class="body">
+            <span class="ep">Épisode 02</span>
+            <h3>Pas encore débloqué</h3>
+            <p>Il arrive avec la prochaine vidéo. Regarde-la jusqu'au bout et commente le mot-clé pour savoir quand c'est en ligne.</p>
+            <span class="pill">Bientôt</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="comment">
+    <div class="wrap">
+      <h2>Comment ça marche</h2>
+      <p class="sub">Trois étapes, toujours les mêmes.</p>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Fais le test</h3><p>Regarde la vidéo et joue le jeu à voix haute. Ton cerveau va tenter de te piéger.</p></div>
+        <div class="step"><div class="n">2</div><h3>Commente le mot</h3><p>Écris le mot-clé sous la vidéo, par exemple <span class="word">VACHE</span>. C'est ce qui débloque le cadeau.</p></div>
+        <div class="step"><div class="n">3</div><h3>Récupère ton cadeau</h3><p>Tu reçois le lien de cette page. Télécharge, teste tes potes, et reviens pour le suivant.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reseaux">
+    <div class="wrap about">
+      <div class="box">
+        <h2>Qui est derrière ?</h2>
+        <p>Moi, c'est Mael, à Antananarivo. Sur MaelVision, je décortique comment on pense et pourquoi on se fait avoir, sans jargon.</p>
+        <p>La mascotte voxel, c'est moi, et le cerveau rouge, c'est… ton cerveau. Il va souvent se faire avoir.</p>
+      </div>
+      <div class="socials">
+        <a class="soc" href="https://www.instagram.com/maelobrien9/" target="_blank" rel="noopener">Instagram <span>@maelobrien9</span></a>
+        <a class="soc" href="https://www.tiktok.com/@maelvision" target="_blank" rel="noopener">TikTok <span>@maelvision</span></a>
+        <a class="soc" href="https://www.youtube.com/@mlv009" target="_blank" rel="noopener">YouTube <span>MaelVision</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap bar">
+    <span>© 2026 MaelVision · Fait à Antananarivo</span>
+    <a href="#top">Retour en haut</a>
+  </div>
+</footer>
+</body>
+</html>
