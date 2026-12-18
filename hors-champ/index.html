@@ -158,7 +158,7 @@ header{padding:7px 3vw 0}.brand img{width:34px;height:34px}#main{min-height:285p
 }
 @media(max-height:600px) and (orientation:portrait){#main{min-height:456px}#world{min-height:350px}#title{padding-top:5px}h1{font-size:60px;margin:9px 0}#tag{font-size:14px}#stage{inset:26% -6% 2% -6%}}
 @media(max-width:355px){.brand{font-size:16px;gap:4px}.brand img{width:33px;height:33px}#tools{gap:5px}#choices button{font-size:14px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
 footer nav{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);display:flex;gap:5px}
 footer a{display:grid;place-items:center;width:44px;height:44px;color:#c6c6cf;border-radius:50%;transition:color .2s,background .2s}
 footer a:focus-visible,footer a:hover{color:#fff;background:#ffffff14;outline-color:#ff554e}
@@ -439,7 +439,7 @@ function startStudio(){
    for(let a of doc.animations){anim[a.name]=a.channels.map(({target,sampler})=>{let s=a.samplers[sampler],times=get(s.input),values=get(s.output);return {target,times,values,size:values.length/times.length}})}
    return (root,action,time,kind)=>{
      let nodes=doc.nodes.map(n=>({...n}));
-     if(!reduce)for(let {target,times,values,size} of anim[action]||[]){
+     for(let {target,times,values,size} of anim[action]||[]){
        let end=times[times.length-1],t=time%end,i=1;
        while(i<times.length-1&&times[i]<t)i++;
        let u=clamp((t-times[i-1])/(times[i]-times[i-1]||1)),out=[];
@@ -459,7 +459,7 @@ function startStudio(){
  let last=0,t0=performance.now()/1000;
  function tick(now){
    requestAnimationFrame(tick);
-   if(document.hidden||now-last<1000/(reduce?14:42))return;
+   if(document.hidden||now-last<1000/42)return;
    const t=now/1000,dt=min(.09,(now-last)/1000);last=now;
    px=mix(px,mouseX,.08);py=mix(py,mouseY,.08);
    let title=scene.mode==='title',full=scene.mode==='intro',end=scene.mode==='result',secret=scene.mode==='memory',walk=scene.mode==='walk',exam=scene.mode==='proof',large=title||full,old=scene.mode==='lens'||exam;
@@ -480,7 +480,7 @@ function startStudio(){
    let mx=large?-.18:scene.x,mz=0,rot=large?-.092+px*.14:walk?scene.facing:-.12;
    let bx=large?.87:old?(startLoc-1)*1.07:walk?1.47:1,by=large?.45:old?(grounded?.06:1.85):.76,bz=large?.38:old&&startLoc===1?0:.06;
    let bs=large?.85:old?.86:walk?.76:.92;
-   if(!reduce&&large)by+=sin(t*2.7)*.054;
+   if(large)by+=sin(t*2.7)*.054;
    const project=(x,y,z)=>[ox+s*(cy*x-sy*z),oy-s*(ca*y-sa*(sy*x+cy*z))];
    if(exam){let [x,y]=project(bx,by+.35*bs,bz),r=s*.55;marker.style.cssText='left:'+x+'px;top:'+y+'px;width:'+2*r+'px;height:'+2*r+'px'}
    if(!gl){
@@ -492,13 +492,13 @@ function startStudio(){
    if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);gl.viewport(0,0,canvas.width,canvas.height)}
    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
    if(walk){
-     const q=reduce?0:scene.step||0, k=scene.side||1, f=min(W*.99,H*.87);
+     const q=scene.step||0, k=scene.side||1, f=min(W*.99,H*.87);
      const slide=clamp(q*1.65), x=k*1.19*slide*slide*(3-2*slide)+px*.095*(1-q),
-       z=-5.9*q*q*(2-q), y=1.52+.043*sin(q*12.56)+py*.055;
+       z=-5.9*q*q*(2-q), y=1.52+(reduce?0:.043*sin(q*12.56))+py*.055;
      gl.uniform4f(u.eye,x,y,z,1);
      gl.uniform4f(u.framing,0,-.287,2*f/W,2*f/H);
      gl.uniform1f(u.fade,1-clamp((q-.73)/.26));
-     const petY=.72+.028*sin(t*2.6)*(reduce?0:1);
+     const petY=.72+.028*sin(t*2.6);
      gl.uniform3f(u.buddy,0,scene.hide?10:petY+.1,-3.72);
      hall(I);
      if(!scene.hide&&q<.69)pet(mul(T(0,petY,-3.72),mul(Y(-.26),scale(.61))),'float',t,2);
@@ -690,8 +690,8 @@ function move(i,b){
  function walk(now){
    if(token!==turn)return;
    let q=clamp((now-start)/775);scene.step=q;
-   scene.facing=reduce?0:sgn*1.12*Math.sin(Math.PI*q);
-   scene.x=x0+.64*sgn*(reduce?1:q*q*(3-2*q));
+   scene.facing=sgn*1.12*Math.sin(Math.PI*q);
+   scene.x=x0+.64*sgn*(q*q*(3-2*q));
    if(q<1)requestAnimationFrame(walk);else pose('idle')
  }
  requestAnimationFrame(walk);
